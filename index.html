@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>千葉レーダー | 千葉の住まい相談と信頼できる住宅担当者との出会いの入口</title>
+  <meta
+    name="description"
+    content="千葉レーダーは、千葉で家づくりを考える人に向けて、住まい相談や住宅会社・担当者との出会いを整える入口です。予算、エリア、暮らし方、相性を踏まえ、信頼できて実績のある人につながるための判断材料を生活者目線で整えます。"
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;family=Zen+Old+Mincho:wght@500;700&amp;display=swap"
+    rel="stylesheet"
+  >
+  <style>
+    :root {
+      --bg: #f8f2ea;
+      --bg-soft: #fffaf4;
+      --surface: rgba(255, 250, 244, 0.8);
+      --surface-strong: rgba(255, 249, 241, 0.94);
+      --line: rgba(142, 109, 74, 0.14);
+      --line-strong: rgba(142, 109, 74, 0.24);
+      --text: #443127;
+      --muted: #7c6656;
+      --accent: #e79853;
+      --accent-deep: #c66c2d;
+      --accent-soft: #f4dcc2;
+      --green: #8ba78b;
+      --green-soft: #e7efe4;
+      --shadow: 0 20px 60px rgba(160, 119, 83, 0.12);
+      --shadow-soft: 0 14px 32px rgba(160, 119, 83, 0.08);
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 14px;
+      --content: 1160px;
+      --header-height: 78px;
+      --font-sans: "Zen Kaku Gothic New", sans-serif;
+      --font-display: "Zen Old Mincho", serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(231, 152, 83, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 12%, rgba(139, 167, 139, 0.14), transparent 28%),
+        linear-gradient(180deg, #fffaf4 0%, #f8f2ea 52%, #f5eee4 100%);
+      line-height: 1.8;
+      letter-spacing: 0.01em;
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: auto;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(20px);
+      opacity: 0.65;
+      z-index: 0;
+    }
+
+    body::before {
+      width: 280px;
+      height: 280px;
+      top: 80px;
+      left: -60px;
+      background: rgba(244, 220, 194, 0.85);
+    }
+
+    body::after {
+      width: 240px;
+      height: 240px;
+      right: -40px;
+      bottom: 120px;
+      background: rgba(231, 239, 228, 0.85);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: min(calc(100% - 32px), var(--content));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 76px 0;
+    }
+
+    .section-head {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .eyebrow {
+      margin: 0;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-deep);
+    }
+
+    .section-head h2,
+    .hero-title,
+    .logo-mark,
+    .contact-copy h2 {
+      font-family: var(--font-display);
+      letter-spacing: 0.01em;
+    }
+
+    .section-head h2,
+    .contact-copy h2 {
+      margin: 0;
+      font-size: clamp(1.9rem, 3.4vw, 3rem);
+      line-height: 1.26;
+      font-weight: 600;
+      text-wrap: balance;
+      word-break: keep-all;
+      line-break: strict;
+    }
+
+    .section-head p:last-child,
+    .lead,
+    .hero-copy p,
+    .contact-copy p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .site-header {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(calc(100% - 24px), var(--content));
+      z-index: 20;
+      transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+    }
+
+    .site-header.is-scrolled {
+      transform: translateX(-50%) translateY(2px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: var(--header-height);
+      padding: 14px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      background: rgba(255, 250, 244, 0.62);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 12px 30px rgba(175, 134, 97, 0.08);
+    }
+
+    .site-header.is-scrolled .header-inner {
+      background: rgba(255, 248, 240, 0.86);
+      border-color: rgba(198, 108, 45, 0.12);
+      box-shadow: 0 18px 34px rgba(175, 134, 97, 0.12);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 15px;
+      color: #fffaf5;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+      box-shadow: 0 10px 24px rgba(198, 108, 45, 0.28);
+    }
+
+    .brand-copy {
+      display: grid;
+      gap: 2px;
+    }
+
+    .logo-mark {
+      margin: 0;
+      font-size: 1.34rem;
+      line-height: 1;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .brand-note {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      white-space: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .site-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .site-nav a {
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.2s ease;
+    }
+
+    .site-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      border-radius: 999px;
+      transform: scaleX(0);
+      transform-origin: left;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      transition: transform 0.2s ease;
+    }
+
+    .site-nav a:hover,
+    .site-nav a:focus-visible {
+      color: var(--text);
+    }
+
+    .site-nav a:hover::after,
+    .site-nav a:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      transition:
+        transform 0.22s ease,
+        box-shadow 0.22s ease,
+        background 0.22s ease,
+        border-color 0.22s ease,
+        color 0.22s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      color: #fffaf5;
+      background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+      box-shadow: 0 14px 28px rgba(198, 108, 45, 0.2);
+    }
+
+    .btn-secondary {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.52);
+      border-color: rgba(198, 108, 45, 0.16);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-ghost {
+      color: var(--accent-deep);
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(198, 108, 45, 0.18);
+    }
+
+    .hero {
+      padding-top: calc(var(--header-height) + 72px);
+      padding-bottom: 36px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    .hero-copy {
+      display: grid;
+      gap: 16px;
+      max-width: 760px;
+    }
+
+    .hero-title {
+      margin: 0;
+      max-width: none;
+      font-size: clamp(2.3rem, 4.7vw, 3.95rem);
+      line-height: 1.12;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+      word-break: keep-all;
+      line-break: strict;
+    }
+
+    .hero-title .accent-line {
+      display: inline-block;
+      padding-right: 0.1em;
+      color: var(--accent-deep);
+    }
+
+    .hero-subcopy {
+      font-size: clamp(1rem, 2vw, 1.16rem);
+      color: var(--muted);
+      max-width: 34rem;
+      text-wrap: pretty;
+    }
+
+    .hero-description {
+      max-width: 34rem;
+      color: var(--muted);
+      text-wrap: pretty;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 500px;
+      display: grid;
+      place-items: center;
+    }
+
+    .visual-orb,
+    .visual-orb::before,
+    .visual-orb::after {
+      position: absolute;
+      border-radius: 50%;
+      content: "";
+    }
+
+    .visual-orb {
+      width: 320px;
+      height: 320px;
+      top: 10px;
+      right: 10px;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.7), rgba(244, 220, 194, 0.48));
+      filter: blur(1px);
+      animation: float 7s ease-in-out infinite;
+    }
+
+    .visual-orb::before {
+      width: 120px;
+      height: 120px;
+      bottom: -32px;
+      left: -30px;
+      background: rgba(231, 239, 228, 0.9);
+    }
+
+    .visual-orb::after {
+      width: 80px;
+      height: 80px;
+      top: 34px;
+      right: -22px;
+      background: rgba(231, 152, 83, 0.24);
+    }
+
+    .hero-stack {
+      position: relative;
+      width: min(100%, 510px);
+      display: grid;
+      gap: 18px;
+    }
+
+    .glass-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(255, 255, 255, 0.74);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.76), rgba(255, 248, 240, 0.7)),
+        rgba(255, 252, 247, 0.72);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-panel {
+      padding: 24px;
+      transform: rotate(-2deg);
+    }
+
+    .hero-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(231, 152, 83, 0.14), transparent 42%),
+        linear-gradient(220deg, rgba(139, 167, 139, 0.12), transparent 52%);
+      pointer-events: none;
+    }
+
+    .mini-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .mini-label::before {
+      content: "";
+      width: 38px;
+      height: 1px;
+      background: rgba(198, 108, 45, 0.28);
+    }
+
+    .panel-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      line-height: 1.3;
+      font-weight: 600;
+      text-wrap: balance;
+      word-break: keep-all;
+      line-break: strict;
+    }
+
+    .panel-copy {
+      margin: 12px 0 18px;
+      color: var(--muted);
+      text-wrap: pretty;
+    }
+
+    .panel-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .metric {
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.54);
+      border: 1px solid rgba(198, 108, 45, 0.1);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.2rem;
+      color: var(--accent-deep);
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .overview {
+      padding-top: 28px;
+    }
+
+    .services {
+      padding-top: 36px;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .service-card {
+      position: relative;
+      border-radius: 20px;
+      padding: 22px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(198, 108, 45, 0.14);
+      box-shadow: 0 10px 24px rgba(160, 119, 83, 0.06);
+      transition:
+        transform 0.22s ease,
+        box-shadow 0.22s ease,
+        border-color 0.22s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px rgba(160, 119, 83, 0.08);
+      border-color: rgba(198, 108, 45, 0.2);
+    }
+
+    .service-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+      line-height: 1.45;
+    }
+
+    .service-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.97rem;
+      line-height: 1.78;
+      text-wrap: pretty;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .intro-panel,
+    .contact-panel {
+      padding: 30px;
+    }
+
+    .intro-panel {
+      min-height: 100%;
+    }
+
+    .intro-panel .lead {
+      margin-top: 10px;
+      font-size: 1.03rem;
+      text-wrap: pretty;
+    }
+
+    .intro-list {
+      display: grid;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .intro-item {
+      padding: 18px 20px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.52);
+      border: 1px solid rgba(198, 108, 45, 0.12);
+    }
+
+    .intro-item strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    .intro-item p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      align-content: start;
+    }
+
+    .feature-card,
+    .work-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(198, 108, 45, 0.12);
+      box-shadow: var(--shadow-soft);
+      transition:
+        transform 0.22s ease,
+        box-shadow 0.22s ease,
+        border-color 0.22s ease;
+    }
+
+    .feature-card:hover,
+    .work-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 34px rgba(160, 119, 83, 0.12);
+      border-color: rgba(198, 108, 45, 0.2);
+    }
+
+    .feature-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(231, 152, 83, 0.2), rgba(139, 167, 139, 0.18));
+      color: var(--accent-deep);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin-bottom: 18px;
+    }
+
+    .feature-card h3,
+    .work-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.08rem;
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+
+    .feature-card p,
+    .work-card p,
+    .work-meta {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .works-wrap {
+      display: grid;
+      gap: 26px;
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .work-card {
+      display: grid;
+      gap: 18px;
+    }
+
+    .work-card.is-hidden {
+      display: none;
+    }
+
+    .work-card-header {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .work-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.88rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: rgba(231, 152, 83, 0.12);
+      color: var(--accent-deep);
+    }
+
+    .badge.is-green {
+      background: rgba(139, 167, 139, 0.16);
+      color: #567156;
+    }
+
+    .work-summary {
+      display: grid;
+      gap: 10px;
+    }
+
+    .work-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: auto;
+    }
+
+    .work-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent-deep);
+      font-weight: 700;
+    }
+
+    .work-link::after {
+      content: "→";
+      transition: transform 0.22s ease;
+    }
+
+    .work-link:hover::after,
+    .work-link:focus-visible::after {
+      transform: translateX(3px);
+    }
+
+    .status-note {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .contact-copy {
+      display: grid;
+      gap: 14px;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .contact-aside {
+      padding: 26px 28px;
+      display: grid;
+      gap: 14px;
+      align-content: center;
+      background:
+        linear-gradient(145deg, rgba(231, 152, 83, 0.15), rgba(139, 167, 139, 0.14)),
+        rgba(255, 255, 255, 0.68);
+    }
+
+    .contact-aside strong {
+      display: block;
+      font-size: 1.02rem;
+    }
+
+    .contact-aside p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .site-footer {
+      padding: 28px 0 48px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(198, 108, 45, 0.14);
+      color: var(--muted);
+    }
+
+    .footer-brand {
+      display: grid;
+      gap: 6px;
+    }
+
+    .footer-brand strong {
+      color: var(--text);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .contact-copy h2 {
+      max-width: 20ch;
+      font-size: clamp(1.3rem, 1.9vw, 1.9rem);
+      line-height: 1.34;
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+      overflow-wrap: normal;
+    }
+
+    .intro-item p,
+    .feature-card p,
+    .work-card p,
+    .contact-copy p,
+    .contact-aside p {
+      text-wrap: pretty;
+    }
+
+    .footer-links a:hover,
+    .footer-links a:focus-visible {
+      color: var(--accent-deep);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-14px);
+      }
+    }
+
+    @media (max-width: 1080px) {
+      .hero-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        min-height: auto;
+      }
+
+      .hero-stack {
+        margin: 0 auto;
+      }
+
+      .service-grid,
+      .feature-grid,
+      .work-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      :root {
+        --header-height: 72px;
+      }
+
+      .section {
+        padding: 72px 0;
+      }
+
+      .site-header {
+        top: 12px;
+      }
+
+      .header-inner {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px 18px;
+        border-radius: 28px;
+        padding: 14px;
+      }
+
+      .brand {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .nav-wrap {
+        width: 100%;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .site-nav {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .hero {
+        padding-top: calc(var(--header-height) + 130px);
+      }
+
+      .hero-title {
+        font-size: clamp(2.2rem, 10.8vw, 3.15rem);
+        line-height: 1.14;
+        letter-spacing: -0.01em;
+      }
+
+      .hero-panel {
+        transform: none;
+      }
+
+      .panel-metrics,
+      .service-grid,
+      .feature-grid,
+      .work-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .work-footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header" id="siteHeader">
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="千葉レーダーのトップへ戻る">
+          <span class="brand-badge" aria-hidden="true">千</span>
+          <span class="brand-copy">
+            <span class="logo-mark">千葉レーダー</span>
+            <span class="brand-note">千葉の住まいと地域を、生活者目線でやさしく伝える</span>
+          </span>
+        </a>
+
+        <div class="nav-wrap">
+          <nav class="site-nav" aria-label="主要メニュー">
+            <a href="#services">相談内容</a>
+            <a href="#about">想い</a>
+            <a href="#works">取り組み</a>
+            <a href="#contact">つながり</a>
+          </nav>
+          <a class="btn btn-primary" href="#services">相談内容を見る</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero section">
+        <div class="container hero-grid">
+          <div class="hero-copy reveal">
+            <h1 class="hero-title">
+              千葉での暮らしを<br>
+              <span class="accent-line">もう少し見えやすく。</span>
+            </h1>
+            <p class="hero-subcopy">
+              千葉レーダーは、千葉で家づくりを考える人に向けた、
+              住まい相談と担当者紹介の入口です。
+            </p>
+            <p class="hero-description">
+              他県でSNSを活用した地方創生の仕事に関わる中で、地域の土台になるのは
+              「雇用」と「住まい」だと強く感じてきました。だからこそ千葉でも、
+              表面的な情報発信ではなく、暮らしの判断を支える言葉と視点を届けたいと思っています。
+              予算やエリア、暮らし方を整理しながら、信頼できる担当者へつなぐことが今の中心です。
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#services">相談できることを見る</a>
+              <a class="btn btn-secondary" href="#contact">住まい相談の入口へ</a>
+            </div>
+          </div>
+
+          <div class="hero-visual reveal">
+            <div class="visual-orb" aria-hidden="true"></div>
+            <div class="hero-stack">
+              <article class="glass-card hero-panel">
+                <span class="mini-label">千葉レーダーの役割</span>
+                <h2 class="panel-title">家づくりの前に、判断材料を整えて、信頼できる人へつなぐ。</h2>
+                <p class="panel-copy">
+                  住宅営業のように売るための情報ではなく、生活者に近い立場から、
+                  エリア選び、暮らし方、予算感を整理し、
+                  後悔しにくい選択肢と、信頼できる担当者との出会いにつなげます。
+                </p>
+
+                <div class="panel-metrics">
+                  <div class="metric">
+                    <strong>整理する</strong>
+                    <span>予算・エリア・暮らし方を言葉にする</span>
+                  </div>
+                  <div class="metric">
+                    <strong>つなぐ</strong>
+                    <span>信頼できて実績のある担当者へつなぐ</span>
+                  </div>
+                  <div class="metric">
+                    <strong>伴走する</strong>
+                    <span>後悔しにくい家づくりを一緒に考える</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="services section" id="services">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow">相談できること</p>
+            <h2>家づくりの前に、まず一緒に整理できることがあります。</h2>
+            <p>
+              ハウスメーカーをただ並べて比較するのではなく、何を優先したいのか、
+              どこで暮らしたいのか、どんな担当者なら安心して任せられるかまで含めて整理したうえで、
+              必要に応じて、信頼できる会社や担当者へつなぎます。
+            </p>
+          </div>
+
+          <div class="service-grid">
+            <article class="service-card reveal">
+              <h3>ハウスメーカー選びと担当者紹介</h3>
+              <p>大手ハウスメーカーを中心に、条件や相性を踏まえて、信頼できる担当者へつなぎます。</p>
+            </article>
+            <article class="service-card reveal">
+              <h3>土地と建物の考え方の整理</h3>
+              <p>土地を優先するのか、建物の希望を先に固めるのか。迷いやすい順番を一緒に整理します。</p>
+            </article>
+            <article class="service-card reveal">
+              <h3>千葉のエリア選び</h3>
+              <p>通勤、子育て、日々の動線を踏まえて、千葉のどのエリアが合いそうかを考えます。</p>
+            </article>
+            <article class="service-card reveal">
+              <h3>暮らし方に合う住まいの考え方</h3>
+              <p>家族構成や働き方の変化も見据えながら、無理のない住まい方を整理します。</p>
+            </article>
+            <article class="service-card reveal">
+              <h3>住宅会社や担当者との相性整理</h3>
+              <p>性能や価格だけでなく、話しやすさや進め方も含めて、相性を一緒に整理します。</p>
+            </article>
+            <article class="service-card reveal">
+              <h3>判断材料を整える伴走</h3>
+              <p>紹介する前の段階でも大丈夫です。迷っていることを言葉にして、判断材料を見える形にします。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="overview section" id="about">
+        <div class="container overview-grid">
+          <article class="glass-card intro-panel reveal">
+            <p class="eyebrow">千葉レーダーの想い</p>
+            <h2 class="panel-title">地域に必要なのは、暮らしの土台を整える視点だと思っています。</h2>
+            <p class="lead">
+              これまで他県で、SNSを活用した地方創生の仕事に関わってきました。実際に地域の現場に触れ、
+              人と会い、発信の反応を見る中で感じたのは、地域にとって本当に大事なのは
+              「雇用」と「住まい」だということです。どれだけ魅力を発信しても、
+              働く場と安心して暮らせる場所がなければ、地域は続いていきません。
+            </p>
+
+            <div class="intro-list">
+              <div class="intro-item">
+                <strong>なぜ千葉で発信するのか</strong>
+                <p>千葉の魅力を伝えるだけでなく、住まい選びや街の見え方を良くする発信をしたいと考えています。</p>
+              </div>
+              <div class="intro-item">
+                <strong>どんな相談に向き合っているか</strong>
+                <p>ハウスメーカー選び、土地と建物の考え方、千葉のエリア選びなどの相談に、生活者に近い立場から向き合っています。</p>
+              </div>
+              <div class="intro-item">
+                <strong>紹介の前に大切にしていること</strong>
+                <p>会社名を並べて終わるのではなく、予算や価値観、担当者との相性まで整理してからつなぐことに価値があると思っています。</p>
+              </div>
+            </div>
+          </article>
+
+          <div class="feature-grid">
+            <article class="feature-card reveal">
+              <div class="feature-icon">01</div>
+              <h3>信頼できる担当者との出会いをつくる</h3>
+              <p>大手ハウスメーカーを中心に、その人に合う会社だけでなく、実績があり安心して話せる担当者との出会いまで大切にしています。</p>
+            </article>
+            <article class="feature-card reveal">
+              <div class="feature-icon">02</div>
+              <h3>千葉での暮らし方から逆算する</h3>
+              <p>通勤、子育て、街の雰囲気、将来の暮らし方を踏まえて、家づくりの判断を千葉の文脈で整理します。</p>
+            </article>
+            <article class="feature-card reveal">
+              <div class="feature-icon">03</div>
+              <h3>売るためではなく、後悔を減らすため</h3>
+              <p>住宅営業のように押し切るのではなく、迷いを整理して、自分で納得できる選択に近づくことを大切にしています。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="works">
+        <div class="container works-wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">活動と取り組み</p>
+            <h2>相談の入口と、千葉レーダーが続けている取り組み。</h2>
+            <p>
+              家づくりの相談窓口としての動きと、千葉の暮らしや住まいの見え方を整える発信や企画を、まとめて見られるようにしています。
+            </p>
+          </div>
+
+          <div class="work-grid" id="worksGrid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="section" id="contact">
+        <div class="container contact-grid">
+          <article class="glass-card contact-panel reveal">
+            <div class="contact-copy">
+              <p class="eyebrow">つながり</p>
+              <h2>家づくりのこと、<br>まず相談できる入口に。</h2>
+              <p>
+                「ハウスメーカー選びで迷っている」「信頼できる担当者に出会いたい」「千葉のどのエリアが合うか整理したい」など、まだ考えがまとまっていない段階でも大丈夫です。まずは話しながら、判断材料を一緒に整えていけたらと思っています。
+              </p>
+
+              <div class="contact-actions">
+                <a class="btn btn-primary" href="https://www.instagram.com/chiba_home_radar/" target="_blank" rel="noreferrer">Instagramで相談する</a>
+                <a class="btn btn-ghost" href="https://www.threads.com/@chiba_home_radar" target="_blank" rel="noreferrer">Threadsを見る</a>
+              </div>
+            </div>
+          </article>
+
+          <aside class="glass-card contact-aside reveal">
+            <div>
+              <strong>相談できることの一例</strong>
+              <p>ハウスメーカー選び、担当者との相性、千葉のエリア選び、土地と建物の考え方の整理など。</p>
+            </div>
+            <div>
+              <strong>大切にしているスタンス</strong>
+              <p>売るための情報ではなく、後悔しにくい選択肢を見つけるための判断材料を整えること。</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <strong>千葉レーダー</strong>
+          <span>千葉での家づくりと住まい相談を、生活者目線で整える入口。</span>
+        </div>
+        <div class="footer-links">
+          <a href="https://www.instagram.com/chiba_home_radar/" target="_blank" rel="noreferrer">Instagram</a>
+          <a href="https://www.threads.com/@chiba_home_radar" target="_blank" rel="noreferrer">Threads</a>
+          <a href="#top">ページ上部へ</a>
+          <span id="copyright"></span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // 作品データはここに追加していけば、そのまま一覧へ反映されます。
+    const works = [
+      {
+        title: "住まい相談 / 担当者紹介",
+        category: "public",
+        status: "相談受付中",
+        accent: "green",
+        description: "予算、エリア、暮らし方、担当者との相性を整理しながら、千葉での家づくりに合う住宅会社や、信頼できて実績のある担当者へつなぐ相談の入口です。",
+        detail: "会社の比較だけでなく、誰に任せると安心できるかまで一緒に整理することを大切にしています。迷っている段階から相談できます。",
+        link: "#contact",
+        linkLabel: "相談内容を見る"
+      },
+      {
+        title: "千葉レーダー / bunjo",
+        category: "public",
+        status: "公開中",
+        accent: "green",
+        description: "千葉での住まい選びに必要な見え方を、生活者目線でやさしく整理して届ける公開中の発信です。",
+        detail: "街や物件を見るときに気になるポイントを、押しつけがましくなく、判断材料として受け取りやすい形に整えています。",
+        link: "https://chibaradar1107.github.io/bunjo/",
+        linkLabel: "サイトを見る"
+      },
+      {
+        title: "企業向け Webマーケティング支援",
+        category: "building",
+        status: "支援中",
+        accent: "",
+        description: "企業向けに、Webを活用した集客や採用支援を行っています。県内を含めて100社以上の運用実績があります。",
+        detail: "SNS運用や発信設計の経験を活かしながら、企業の魅力や強みがきちんと届くように、集客や採用の導線づくりを支援しています。",
+        link: "#contact",
+        linkLabel: "話を聞いてみる"
+      }
+    ];
+
+    const worksGrid = document.getElementById("worksGrid");
+    function createWorkCard(work) {
+      const article = document.createElement("article");
+      article.className = "work-card reveal";
+      article.dataset.category = work.category;
+
+      article.innerHTML = `
+        <div class="work-card-header">
+          <div>
+            <div class="work-meta">
+              <span class="badge ${work.accent === "green" ? "is-green" : ""}">${work.status}</span>
+            </div>
+            <h3>${work.title}</h3>
+          </div>
+        </div>
+        <div class="work-summary">
+          <p>${work.description}</p>
+          <p>${work.detail}</p>
+        </div>
+        <div class="work-footer">
+          <a class="work-link" href="${work.link}" ${work.link.startsWith("http") ? 'target="_blank" rel="noreferrer"' : ""}>
+            ${work.linkLabel}
+          </a>
+          <span class="status-note">${labelForCategory(work.category)}</span>
+        </div>
+      `;
+
+      return article;
+    }
+
+    function labelForCategory(category) {
+      const labels = {
+        public: "公開中の相談窓口 / 発信",
+        building: "現在進行中の支援",
+        idea: "これから育てたい構想"
+      };
+      return labels[category] || "活動";
+    }
+
+    function renderWorks() {
+      worksGrid.innerHTML = "";
+
+      works.forEach((work) => {
+        worksGrid.appendChild(createWorkCard(work));
+      });
+      setupRevealObserver();
+    }
+
+    function setupHeaderState() {
+      const header = document.getElementById("siteHeader");
+      const updateHeader = () => {
+        header.classList.toggle("is-scrolled", window.scrollY > 18);
+      };
+
+      updateHeader();
+      window.addEventListener("scroll", updateHeader, { passive: true });
+    }
+
+    function setupRevealObserver() {
+      const revealElements = document.querySelectorAll(".reveal:not(.is-observed)");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.16,
+          rootMargin: "0px 0px -40px 0px"
+        }
+      );
+
+      revealElements.forEach((element) => {
+        element.classList.add("is-observed");
+        observer.observe(element);
+      });
+    }
+
+    function setupFooterYear() {
+      document.getElementById("copyright").textContent = `© ${new Date().getFullYear()} 千葉レーダー`;
+    }
+
+    renderWorks();
+    setupHeaderState();
+    setupFooterYear();
+    setupRevealObserver();
+  </script>
+</body>
+</html>
